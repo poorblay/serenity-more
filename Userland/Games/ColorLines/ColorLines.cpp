@@ -39,11 +39,22 @@ ColorLines::BitmapArray ColorLines::build_marble_color_bitmaps()
 
 ColorLines::BitmapArray ColorLines::build_marble_trace_bitmaps()
 {
-    // Use "Paw Prints" Unicode Character (U+1F43E)
-    auto trace_bitmap = NonnullRefPtr<Gfx::Bitmap const>(*Gfx::Emoji::emoji_for_code_point(0x1F43E));
+    auto const* emoji_bitmap = Gfx::Emoji::emoji_for_code_point(0x1F43E);
+
+    RefPtr<Gfx::Bitmap> trace_bitmap;
+    if (emoji_bitmap) {
+        trace_bitmap = MUST(emoji_bitmap->clone());
+    } else {
+        constexpr int trace_size = 32;
+        trace_bitmap = MUST(Gfx::Bitmap::create(Gfx::BitmapFormat::BGRA8888, Gfx::IntSize { trace_size, trace_size }));
+        GUI::Painter painter(*trace_bitmap);
+        painter.fill_rect(trace_bitmap->rect(), Color::Transparent);
+        painter.fill_ellipse(Gfx::IntRect { 2, 2, trace_size - 4, trace_size - 4 }, Color::from_rgb(0x808080));
+    }
+
     BitmapArray result;
     result.ensure_capacity(number_of_marble_trace_bitmaps);
-    result.append(trace_bitmap);
+    result.append(trace_bitmap.release_nonnull());
     result.append(MUST(result.last()->rotated(Gfx::RotationDirection::Clockwise)));
     result.append(MUST(result.last()->rotated(Gfx::RotationDirection::Clockwise)));
     result.append(MUST(result.last()->rotated(Gfx::RotationDirection::Clockwise)));
