@@ -261,6 +261,9 @@ void Game::perform_undo()
     if (m_last_move.type == LastMove::Type::Invalid)
         return;
 
+    if (m_state == State::GameOver)
+        return;
+
     if (m_last_move.type == LastMove::Type::StockDraw) {
         auto& stock = stack_at_location(Stock);
         auto& waste = stack_at_location(Waste);

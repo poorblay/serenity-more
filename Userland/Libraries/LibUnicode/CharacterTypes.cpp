@@ -156,6 +156,7 @@ bool code_point_has_control_general_category(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_general_category(code_point, Unicode::GeneralCategory::Control);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -183,6 +184,7 @@ bool code_point_has_punctuation_general_category(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_general_category(code_point, Unicode::GeneralCategory::Punctuation);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -210,6 +212,7 @@ bool code_point_has_symbol_general_category(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_general_category(code_point, Unicode::GeneralCategory::Symbol);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -222,6 +225,7 @@ bool code_point_has_emoji_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::Emoji);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -231,6 +235,7 @@ bool code_point_has_emoji_modifier_base_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::Emoji_Modifier_Base);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -240,6 +245,7 @@ bool code_point_has_emoji_presentation_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::Emoji_Presentation);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -249,6 +255,7 @@ bool code_point_has_identifier_start_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::ID_Start);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -258,6 +265,7 @@ bool code_point_has_identifier_continue_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::ID_Continue);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -267,6 +275,7 @@ bool code_point_has_regional_indicator_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::Regional_Indicator);
 #else
+    (void)code_point;
     return false;
 #endif
 }
@@ -276,6 +285,7 @@ bool code_point_has_variation_selector_property(u32 code_point)
 #if ENABLE_UNICODE_DATA
     return code_point_has_property(code_point, Unicode::Property::Variation_Selector);
 #else
+    (void)code_point;
     return false;
 #endif
 }
